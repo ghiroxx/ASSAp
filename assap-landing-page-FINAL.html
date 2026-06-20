@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+<!-- ============================================================
+  ASSAP™ — "KEEP LIFE FLOWING."
+  FINAL BUILD — plain HTML + CSS + vanilla JS. Zero build step,
+  zero compile-in-browser step, zero required external scripts.
+  Open this file directly, or paste/upload it anywhere — it will
+  always render, even offline (Google Fonts is the only optional
+  external request, and it fails silently to a system font if
+  blocked — it can never blank the page).
+
+  HOW TO EDIT COPY: search the section comment you want, e.g.
+  "SECTION 1 — HERO". Text lives directly in the HTML below.
+
+  HOW TO ADD REAL PHOTOGRAPHY: search "PHOTOGRAPHY SLOT" — three
+  marked zones (hero, solution, manifesto) currently use CSS/SVG
+  placeholders so the page ships fast with zero image requests.
+
+  HOW TO CONNECT SHOPIFY: search "SHOPIFY HOOK" — every spot where
+  you'll swap an href for your real checkout/product URL, and the
+  email form's JS submit handler for a Klaviyo/Shopify endpoint.
+============================================================= -->
+
+<title>ASSAP™ — Keep Life Flowing</title>
+<meta name="description" content="ASSAP turns almost any bottle into a portable solution for life's unexpected bottlenecks. Pocket-sized, reusable, no batteries, no fuss. Ready when you need it ASSAP." />
+<meta name="keywords" content="ASSAP, travel essential, festival essential, road trip gear, portable travel accessory, camping essential" />
+<link rel="canonical" href="https://www.assap.co/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ASSAP™" />
+<meta property="og:title" content="ASSAP™ — Keep Life Flowing." />
+<meta property="og:description" content="Turn almost any bottle into a portable solution for life's unexpected bottlenecks. Ready when you need it ASSAP." />
+<meta property="og:url" content="https://www.assap.co/" />
+<meta property="og:image" content="https://www.assap.co/og-image.jpg" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ASSAP™ — Keep Life Flowing." />
+<meta name="twitter:description" content="Pocket-sized. Reusable. Ready when you need it ASSAP." />
+<meta name="twitter:image" content="https://www.assap.co/og-image.jpg" />
+
+<meta name="theme-color" content="#FAFAF8" />
+
+<!-- Google Fonts: optional. If blocked or offline, the stack below
+     falls back to system fonts automatically — never breaks layout. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "ASSAP",
+  "description": "Turns almost any bottle into a portable solution for life's unexpected bottlenecks. Pocket-sized, reusable, no batteries.",
+  "brand": { "@type": "Brand", "name": "ASSAP" },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "24.99",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+
+<style>
+  /* ============================================================
+     DESIGN TOKENS
+  ============================================================= */
+  :root{
+    --paper:#FAFAF8; --ink:#0A0A0A; --flow:#1B3BFF; --flowdark:#1228B8;
+    --mute:#6B6963; --hairline:#E4E2DC; --panel:#F4F3EF;
+    --font-display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --font-body:"Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono:"Space Mono", ui-monospace, "SF Mono", monospace;
+    --container:1280px;
+    color-scheme: light;
+  }
+
+  /* ============================================================
+     RESET / BASE
+  ============================================================= */
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font-body); font-size:16px; line-height:1.5;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  img,svg{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  ul{ margin:0; padding:0; list-style:none; }
+  h1,h2,h3,p{ margin:0; }
+  ::selection{ background:var(--flow); color:var(--paper); }
+
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+  .skip-link{
+    position:fixed; top:-100px; left:12px; z-index:999;
+    background:var(--ink); color:var(--paper); padding:10px 18px;
+    border-radius:999px; font-family:var(--font-mono); font-size:13px;
+    transition:top .2s ease;
+  }
+  .skip-link:focus{ top:12px; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:2px solid var(--flow); outline-offset:3px; border-radius:2px;
+  }
+
+  .container{ max-width:var(--container); margin:0 auto; padding:0 20px; }
+  @media(min-width:768px){ .container{ padding:0 32px; } }
+
+  .balance{ text-wrap:balance; }
+
+  /* ============================================================
+     ICONS (sprite reused via <use>)
+  ============================================================= */
+  .icon{ width:1em; height:1em; display:inline-block; vertical-align:-0.125em; flex:none; }
+  .icon-stroke{ fill:none; stroke:currentColor; stroke-width:1.7; }
+  .icon-fill{ fill:currentColor; stroke:none; }
+
+  /* ============================================================
+     BUTTONS / PILLS
+  ============================================================= */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-weight:600; font-size:1rem; padding:16px 32px; border-radius:999px;
+    transition:transform .25s cubic-bezier(.16,1,.3,1), background-color .2s ease, border-color .2s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn:active{ transform:translateY(0); }
+  .btn--dark{ background:var(--ink); color:var(--paper); }
+  .btn--dark:hover{ background:var(--flow); }
+  .btn--outline{ border:1px solid rgba(10,10,10,.2); color:var(--ink); }
+  .btn--outline:hover{ border-color:var(--ink); }
+  .btn--accent{ background:var(--flow); color:var(--paper); box-shadow:0 20px 40px -12px rgba(27,59,255,.45); }
+  .btn--accent:hover{ background:var(--flowdark); }
+  .btn--block{ width:100%; }
+  @media(min-width:640px){ .btn--block{ width:auto; } }
+
+  .pill{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono); font-size:.75rem; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--flow); background:rgba(27,59,255,.05); border:1px solid rgba(27,59,255,.2);
+    border-radius:999px; padding:8px 16px;
+  }
+  .chip{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--paper); border:1px solid var(--hairline); border-radius:999px;
+    padding:9px 16px 9px 11px; font-size:.875rem; font-weight:500;
+  }
+  .eyebrow{
+    display:block; font-family:var(--font-mono); font-size:.75rem; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--flow); margin-bottom:14px;
+  }
+
+  /* ============================================================
+     SCROLL REVEAL + AMBIENT ANIMATION
+  ============================================================= */
+  .reveal{
+    opacity:0; transform:translateY(26px);
+    transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  @keyframes driftSlow{ 0%,100%{ transform:translate(0,0) scale(1);} 50%{ transform:translate(2%,-3%) scale(1.04);} }
+  @keyframes driftSlower{ 0%,100%{ transform:translate(0,0) scale(1);} 50%{ transform:translate(-3%,2%) scale(1.05);} }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-10px);} }
+  @keyframes flowDash{ to{ stroke-dashoffset:-240; } }
+
+  .anim-drift{ animation:driftSlow 14s ease-in-out infinite; }
+  .anim-drift-slower{ animation:driftSlower 18s ease-in-out infinite; }
+  .anim-bob{ animation:bob 5s ease-in-out infinite; }
+  .anim-flow-dash{ stroke-dasharray:14 10; animation:flowDash 6s linear infinite; }
+
+  @media(prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1!important; transform:none!important; transition:none!important; }
+    .anim-drift,.anim-drift-slower,.anim-bob,.anim-flow-dash{ animation:none!important; }
+  }
+
+  .grain{ position:relative; }
+  .grain::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ============================================================
+     SIGNATURE ELEMENT — vertical flow line (desktop only)
+  ============================================================= */
+  .flow-line{
+    display:none; position:fixed; left:24px; top:0; height:100vh; width:1px; z-index:40;
+    flex-direction:column; align-items:center;
+  }
+  @media(min-width:1024px){ .flow-line{ display:flex; } }
+  .flow-line__track{ position:relative; width:1px; flex:1; background:var(--hairline); overflow:hidden; }
+  .flow-line__fill{ position:absolute; left:0; top:0; width:1px; background:var(--flow); height:0%; }
+  .flow-line__dot{ width:8px; height:8px; border-radius:50%; background:var(--flow); margin-bottom:24px; }
+
+  /* ============================================================
+     WAVE DIVIDER
+  ============================================================= */
+  .wave{ width:100%; overflow:hidden; line-height:0; }
+  .wave svg{ width:100%; height:40px; display:block; }
+  @media(min-width:768px){ .wave svg{ height:64px; } }
+  .wave--flip{ transform:rotate(180deg); }
+
+  /* ============================================================
+     NAV
+  ============================================================= */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(250,250,248,.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hairline);
+  }
+  .nav__bar{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  @media(min-width:768px){ .nav__bar{ height:80px; } }
+  .logo{ font-family:var(--font-display); font-weight:800; letter-spacing:-.01em; font-size:1.375rem; color:var(--ink); }
+  .logo--inverted{ color:var(--paper); }
+  .logo sup{ font-size:.5em; margin-left:1px; }
+  @media(min-width:768px){ .logo{ font-size:1.5rem; } }
+
+  .nav__links{ display:none; align-items:center; gap:34px; font-size:.9375rem; color:rgba(10,10,10,.8); }
+  @media(min-width:768px){ .nav__links{ display:flex; } }
+  .nav__links a:hover{ color:var(--flow); }
+  .nav__cta{ display:none; }
+  @media(min-width:768px){ .nav__cta{ display:block; } }
+
+  .nav__toggle{
+    display:flex; width:40px; height:40px; align-items:center; justify-content:center; border-radius:50%;
+  }
+  @media(min-width:768px){ .nav__toggle{ display:none; } }
+  .nav__toggle .icon{ width:24px; height:24px; }
+  .nav__toggle .icon-close{ display:none; }
+  .nav.is-open .nav__toggle .icon-menu{ display:none; }
+  .nav.is-open .nav__toggle .icon-close{ display:block; }
+
+  .nav__mobile{ display:none; border-top:1px solid var(--hairline); padding:20px; }
+  .nav.is-open .nav__mobile{ display:block; }
+  .nav__mobile ul{ display:flex; flex-direction:column; gap:16px; font-size:1rem; }
+  .nav__mobile .btn{ margin-top:6px; }
+
+  /* ============================================================
+     SECTION SPACING
+  ============================================================= */
+  section{ padding:80px 0; }
+  @media(min-width:768px){ section{ padding:112px 0; } }
+  .section--tight{ padding-top:80px; }
+
+  /* ============================================================
+     SECTION 1 — HERO
+  ============================================================= */
+  .hero{ position:relative; padding-top:112px; padding-bottom:80px; overflow:hidden; }
+  @media(min-width:768px){ .hero{ padding-top:160px; padding-bottom:112px; } }
+  .hero__bg{ position:absolute; inset:0; z-index:-1; }
+  .hero__bg-gradient{ position:absolute; inset:0; background:linear-gradient(to bottom, #EFEFFA, var(--paper) 60%); }
+  .hero__blob{ position:absolute; border-radius:50%; filter:blur(64px); }
+  .hero__blob--a{ top:-96px; right:-96px; width:480px; height:480px; background:rgba(27,59,255,.10); }
+  .hero__blob--b{ top:160px; left:-128px; width:380px; height:380px; background:rgba(27,59,255,.05); }
+  .hero__wave-bg{ position:absolute; bottom:0; left:0; width:100%; opacity:.07; }
+
+  .hero__inner{ max-width:880px; margin:0 auto; text-align:center; }
+  .hero__title{
+    font-family:var(--font-display); font-weight:800; letter-spacing:-.01em; line-height:1;
+    font-size:clamp(2.3rem, 6vw + 1rem, 4.75rem);
+  }
+  .hero__punch{
+    font-family:var(--font-display); font-style:italic; font-weight:500; color:var(--flow);
+    font-size:clamp(1.5rem, 2.6vw + 1rem, 2.5rem); margin-top:10px;
+  }
+  .hero__sub{ margin-top:28px; font-size:clamp(1.0625rem, 1.4vw + .8rem, 1.25rem); color:var(--mute); max-width:620px; margin-left:auto; margin-right:auto; }
+  .hero__ctas{ margin-top:40px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; }
+  @media(min-width:640px){ .hero__ctas{ flex-direction:row; } }
+
+  .hero__device{ margin-top:56px; position:relative; max-width:340px; margin-left:auto; margin-right:auto; }
+  .hero__device-card{
+    aspect-ratio:4/5; border-radius:32px; background:linear-gradient(135deg, var(--ink), #1a1a1a);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 40px 80px -30px rgba(10,10,10,.35);
+  }
+  .hero__device-card svg{ width:46%; }
+  .hero__device-badge{
+    position:absolute; bottom:-16px; right:-12px; background:var(--paper); border:1px solid var(--hairline);
+    border-radius:999px; padding:8px 16px; font-family:var(--font-mono); font-size:.6875rem;
+    letter-spacing:.02em; box-shadow:0 6px 16px rgba(0,0,0,.06);
+  }
+
+  /* ============================================================
+     SECTION 2 — THE PROBLEM
+  ============================================================= */
+  .problem__inner{ max-width:640px; margin:0 auto; text-align:center; }
+  .problem h2{
+    font-family:var(--font-display); font-weight:800; letter-spacing:-.01em;
+    font-size:clamp(1.9rem, 3.4vw + 1rem, 3.25rem);
+  }
+  .problem__lines{ margin-top:40px; display:flex; flex-direction:column; gap:16px; }
+  .problem__line{ display:flex; align-items:center; justify-content:center; gap:12px; font-size:clamp(1.0625rem,1.4vw + .8rem,1.25rem); color:rgba(10,10,10,.8); }
+  .problem__line .icon{ color:var(--flow); flex:none; }
+  .problem__resolve{ margin-top:40px; font-family:var(--font-display); font-weight:600; font-size:clamp(1.25rem,1.8vw+1rem,1.5rem); }
+  .problem__resolve span{ color:var(--flow); }
+
+  /* ============================================================
+     SECTION — WHY ASSAP EXISTS
+  ============================================================= */
+  .why-exists__inner{ max-width:720px; margin:0 auto; }
+  .why-exists h2{
+    font-family:var(--font-display); font-weight:800; letter-spacing:-.01em;
+    font-size:clamp(2rem, 4vw + 1rem, 3.75rem); margin-bottom:36px;
+  }
+  .why-exists__copy{ display:flex; flex-direction:column; gap:18px; font-size:1.125rem; color:var(--mute); line-height:1.7; }
+  .why-exists__copy strong{ color:var(--ink); font-weight:600; }
+  .why-exists__hero-line{ font-size:1.25rem; }
+  .why-exists__panel{
+    margin-top:52px; padding:32px; border-radius:24px; border:1px solid var(--hairline); background:var(--panel);
+  }
+  @media(min-width:768px){ .why-exists__panel{ padding:40px; } }
+  .why-exists__panel h3{
+    font-family:var(--font-display); font-weight:700; font-size:1.5rem; margin-bottom:18px; letter-spacing:-.01em;
+  }
+  .why-exists__panel p{ color:var(--mute); line-height:1.7; }
+  .why-exists__panel .closer{ margin-top:14px; font-weight:600; color:var(--ink); }
+
+  /* ============================================================
+     SECTION 3 — THE SOLUTION
+  ============================================================= */
+  .solution{ background:var(--panel); }
+  .solution__grid{ display:grid; gap:48px; align-items:center; }
+  @media(min-width:768px){ .solution__grid{ grid-template-columns:1fr 1fr; gap:64px; } }
+  .solution h2{
+    font-family:var(--font-display); font-weight:800; letter-spacing:-.01em;
+    font-size:clamp(1.9rem,3.4vw+1rem,3.25rem);
+  }
+  .solution__lede{ margin-top:18px; font-size:1.125rem; color:var(--mute); max-width:420px; }
+  .solution__features{ margin-top:34px; display:flex; flex-wrap:wrap; gap:10px; }
+  .solution__features .icon{ color:var(--flow); }
+
+  .solution__art{ position:relative; }
+  .solution__art-panel{
+    aspect-ratio:1/1; border-radius:32px; background:var(--paper); border:1px solid var(--hairline);
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  .solution__art-panel svg{ width:58%; }
+  .solution__badge{
+    position:absolute; top:-16px; left:-16px; width:84px; height:84px; border-radius:50%;
+    background:var(--flow); color:var(--paper); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; font-family:var(--font-mono); font-size:.6875rem; line-height:1.3; transform:rotate(-8deg);
+    box-shadow:0 16px 30px -10px rgba(27,59,255,.5);
+  }
+
+  /* ============================================================
+     SECTION 4 — WHY PEOPLE LOVE ASSAP
+  ============================================================= */
+  .why-love h2{
+    font-family:var(--font-display); font-weight:800; letter-spacing:-.01em; text-align:center;
+    font-size:clamp(1.9rem,3.4vw+1rem,3.25rem); margin-bottom:52px;
+  }
+  .card-grid{ display:grid; gap:20px; grid-template-columns:1fr; }
+  @media(min-width:640px){ .card-grid{ grid-template-columns:1fr 1fr; } }
+  @media(min-width:1024px){ .card-grid{ grid-template-columns:repeat(4,1fr); } }
+
+  .card{
+    padding:28px; border-radius:24px; border:1px solid var(--hairline);
+    transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+  }
+  .card:hover{ border-color:rgba(27,59,255,.4); box-shadow:0 24px 48px -24px rgba(27,59,255,.18); transform:translateY(-2px); }
+  .card__icon{
+    width:48px; height:48px; border-radius:50%; background:rgba(27,59,255,.08); color:var(--flow);
+    display:flex; align-items:center; justify-content:center; margin-bottom:22px;
+    transition:background-color .25s ease, color .25s ease;
+  }
+  .card__icon .icon{ width:22px; height:22px; }
+  .card:hover .card__icon{ background:var(--flow); color:var(--paper); }
+  .card h3{ font-family:var(--font-display); font-weight:700; font-size:1.125rem; margin-bottom:8px; }
+  .card p{ font-size:.9375rem; color:var(--mute); line-height:1.6; }
+
+  /* ============================================================
+     SECTION 5 — MANIFESTO (the one black section)
+  ============================================================= */
+  .manifesto{ background:var(--ink); color:var(--paper); padding:0; }
+  .manifesto__body{ padding:80px 0; }
+  @media(min-width:768px){ .manifesto__body{ padding:112px 0; } }
+  .manifesto__inner{ max-width:640px; margin:0 auto; text-align:center; }
+  .manifesto .eyebrow{ color:rgba(27,59,255,.85); }
+  .manifesto h2{
+    font-family:var(--font-display); font-weight:800; letter-spacing:-.01em;
+    font-size:clamp(2.4rem,5vw+1rem,3.75rem);
+  }
+  .manifesto p{ color:rgba(250,250,248,.7); }
+  .manifesto__lede{ margin-top:34px; font-size:clamp(1.0625rem,1.4vw+.8rem,1.25rem); }
+  .manifesto__lines{ margin-top:18px; display:flex; flex-direction:column; gap:8px; }
+  .manifesto__lines p{ font-size:clamp(1.0625rem,1.4vw+.8rem,1.25rem); }
+  .manifesto__claim{ margin-top:34px; font-family:var(--font-display); font-weight:600; color:var(--paper);
+    font-size:clamp(1.25rem,2vw+1rem,1.5rem); }
+  .manifesto__detail{ margin-top:22px; font-size:1.125rem; }
+  .manifesto__final{ margin-top:26px; font-family:var(--font-display); font-style:italic; color:var(--flow);
+    font-size:clamp(1.375rem,2.2vw+1rem,1.875rem); }
+
+  /* ============================================================
+     SECTION 6 — SOCIAL PROOF
+  ============================================================= */
+  .testimonials{ background:var(--panel); }
+  .testimonials__head{ text-align:center; margin-bottom:52px; }
+  .testimonials h2{
+    font-family:var(--font-display); font-weight:800; letter-spacing:-.01em;
+    font-size:clamp(1.9rem,3.4vw+1rem,3.25rem);
+  }
+  .t-card{ display:flex; flex-direction:column; padding:26px; border-radius:24px; border:1px solid var(--hairline); background:var(--paper); }
+  .t-card__stars{ display:flex; gap:3px; color:var(--flow); margin-bottom:16px; }
+  .t-card__stars .icon{ width:14px; height:14px; }
+  .t-card p{ font-size:.9375rem; line-height:1.6; color:rgba(10,10,10,.85); flex:1; }
+  .t-card__who{ margin-top:20px; font-family:var(--font-mono); font-size:.75rem; letter-spacing:.02em; color:var(--mute); }
+
+  /* ============================================================
+     SECTION 7 — FINAL CTA
+  ============================================================= */
+  .final-cta{ position:relative; padding:96px 0; overflow:hidden; }
+  @media(min-width:768px){ .final-cta{ padding:128px 0; } }
+  .final-cta__bg{ position:absolute; inset:0; z-index:-1; background:linear-gradient(to bottom, var(--paper), #EFEFFA, var(--paper)); }
+  .final-cta__glow{ position:absolute; top:50%; left:50%; width:600px; height:600px; transform:translate(-50%,-50%);
+    border-radius:50%; background:rgba(27,59,255,.08); filter:blur(64px); }
+  .final-cta__inner{ max-width:640px; margin:0 auto; text-align:center; }
+  .final-cta h2{
+    font-family:var(--font-display); font-weight:800; letter-spacing:-.01em;
+    font-size:clamp(2.4rem,5vw+1rem,4.25rem);
+  }
+  .final-cta__sub{ margin-top:22px; font-size:clamp(1.0625rem,1.4vw+.8rem,1.25rem); color:var(--mute); }
+  .final-cta .btn{ margin-top:36px; font-size:1.125rem; padding:20px 40px; }
+  .final-cta__fine{ margin-top:20px; font-family:var(--font-mono); font-size:.75rem; color:var(--mute); }
+
+  /* ============================================================
+     FOOTER
+  ============================================================= */
+  .footer{ background:var(--ink); color:var(--paper); }
+  .footer__top{ padding-top:64px; padding-bottom:40px; }
+  .footer__grid{ display:grid; gap:48px; grid-template-columns:1fr; }
+  @media(min-width:768px){ .footer__grid{ grid-template-columns:1.3fr 1fr 1fr 1.2fr; } }
+  .footer__tag{ margin-top:12px; font-family:var(--font-display); font-style:italic; font-size:1.125rem; color:rgba(250,250,248,.7); }
+  .footer__social{ display:flex; gap:12px; margin-top:24px; }
+  .footer__social a{
+    width:36px; height:36px; border-radius:50%; border:1px solid rgba(250,250,248,.2);
+    display:flex; align-items:center; justify-content:center; transition:border-color .2s ease, color .2s ease;
+  }
+  .footer__social a:hover{ border-color:var(--flow); color:var(--flow); }
+  .footer__social .icon{ width:16px; height:16px; }
+
+  .footer__heading{ font-family:var(--font-mono); font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(250,250,248,.4); margin-bottom:16px; }
+  .footer__links{ display:flex; flex-direction:column; gap:12px; }
+  .footer__links a{ color:rgba(250,250,248,.75); font-size:.9375rem; }
+  .footer__links a:hover{ color:var(--flow); }
+
+  .footer__form-label{ display:block; font-family:var(--font-mono); font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(250,250,248,.6); margin-bottom:12px; }
+  .footer__form-row{
+    display:flex; align-items:center; gap:8px; background:rgba(250,250,248,.05); border:1px solid rgba(250,250,248,.2);
+    border-radius:999px; padding:6px 6px 6px 18px; transition:border-color .2s ease;
+  }
+  .footer__form-row:focus-within{ border-color:var(--flow); }
+  .footer__form-row .icon{ color:rgba(250,250,248,.4); flex:none; }
+  .footer__form-row input{
+    flex:1; min-width:0; background:transparent; border:0; padding:10px 0; font-size:.9375rem; color:var(--paper); font-family:var(--font-body);
+  }
+  .footer__form-row input::placeholder{ color:rgba(250,250,248,.35); }
+  .footer__form-row input:focus{ outline:none; }
+  .footer__form-row button{
+    flex:none; background:var(--flow); color:var(--paper); font-size:.9375rem; font-weight:600; padding:11px 20px; border-radius:999px;
+    transition:background-color .2s ease;
+  }
+  .footer__form-row button:hover{ background:var(--flowdark); }
+  .footer__form-status{ margin-top:10px; font-size:.8125rem; min-height:1.2em; }
+  .footer__form-status.ok{ color:var(--flow); }
+  .footer__form-status.err{ color:#fca5a5; }
+
+  .footer__bottom{
+    margin-top:56px; padding-top:28px; border-top:1px solid rgba(250,250,248,.1);
+    display:flex; flex-direction:column; gap:12px; align-items:center; justify-content:space-between; text-align:center;
+    font-family:var(--font-mono); font-size:.6875rem; color:rgba(250,250,248,.4); padding-bottom:32px;
+  }
+  @media(min-width:640px){ .footer__bottom{ flex-direction:row; text-align:left; } }
+
+  /* ============================================================
+     STICKY MOBILE BUY BAR
+  ============================================================= */
+  .sticky-bar{
+    display:none; position:fixed; bottom:0; left:0; right:0; z-index:50;
+    transform:translateY(100%); transition:transform .3s ease;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  @media(max-width:767px){ .sticky-bar{ display:block; } }
+  .sticky-bar.is-visible{ transform:translateY(0); }
+  .sticky-bar__row{
+    background:rgba(10,10,10,.95); backdrop-filter:blur(10px); border-top:1px solid rgba(250,250,248,.1);
+    padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .sticky-bar__info p:first-child{ color:var(--paper); font-size:.875rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sticky-bar__info p:last-child{ color:rgba(250,250,248,.5); font-size:.75rem; font-family:var(--font-mono); }
+  .sticky-bar .btn{ flex:none; padding:13px 22px; font-size:.9375rem; }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ICON SPRITE — defined once, reused via <use> -->
+<svg class="sr-only" aria-hidden="true">
+  <defs>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path class="icon-stroke" d="M12 3c4 5 7 8.5 7 12a7 7 0 1 1-14 0c0-3.5 3-7 7-12Z" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path class="icon-stroke" d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path class="icon-stroke" d="M3 13.5 21 6l-7.5 18-2-7.5L3 13.5Z" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-bottleneck" viewBox="0 0 24 24"><path class="icon-stroke" d="M9 2h6v5l3 4v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9l3-4V2Z" stroke-linejoin="round"/><path class="icon-stroke" d="M9 7h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path class="icon-stroke" d="m5 13 4 4L19 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path class="icon-fill" d="M12 2.5 14.9 9l7 .6-5.3 4.6 1.6 6.8L12 17.7 5.8 21l1.6-6.8L2.1 9.6l7-.6L12 2.5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path class="icon-stroke" d="M5 12h14M13 6l6 6-6 6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect class="icon-stroke" x="3" y="5" width="18" height="14" rx="2"/><path class="icon-stroke" d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect class="icon-stroke" x="3" y="3" width="18" height="18" rx="5"/><circle class="icon-stroke" cx="12" cy="12" r="4"/><circle class="icon-fill" cx="17.2" cy="6.8" r="1"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path class="icon-fill" d="M14 2h3.2c.3 1.8 1.6 3.2 3.6 3.5v3.2c-1.6 0-3-.5-4.2-1.4v6.6a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.3a2.4 2.4 0 1 0 1.7 2.3V2Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path class="icon-stroke" d="M4 7h16M4 12h16M4 17h16" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path class="icon-stroke" d="M6 6l12 12M18 6 6 18" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- SIGNATURE ELEMENT: flow-line scroll progress (desktop only) -->
+<div class="flow-line" aria-hidden="true">
+  <div class="flow-line__track"><div class="flow-line__fill" id="flowFill"></div></div>
+  <div class="flow-line__dot"></div>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <nav class="container nav__bar" aria-label="Primary">
+    <a href="#main" class="logo">ASSAP<sup>&trade;</sup></a>
+
+    <ul class="nav__links">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#solution">Why ASSAP</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="/faq">FAQ</a></li>
+    </ul>
+
+    <div class="nav__cta">
+      <!-- SHOPIFY HOOK: point href to your product/checkout URL -->
+      <a href="#shop" class="btn btn--dark" style="padding:10px 20px;font-size:.9375rem;">Shop Now</a>
+    </div>
+
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMobile" aria-label="Open menu">
+      <svg class="icon i-menu"><use href="#i-menu"></use></svg>
+      <svg class="icon i-close"><use href="#i-close"></use></svg>
+    </button>
+  </nav>
+
+  <div class="nav__mobile" id="navMobile">
+    <ul>
+      <li><a href="#shop" data-close-nav>Shop</a></li>
+      <li><a href="#solution" data-close-nav>Why ASSAP</a></li>
+      <li><a href="#reviews" data-close-nav>Reviews</a></li>
+      <li><a href="/faq" data-close-nav>FAQ</a></li>
+      <li><a href="#shop" class="btn btn--dark btn--block" data-close-nav>Shop Now</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================
+       SECTION 1 — HERO
+  ============================================================= -->
+  <section class="hero grain" aria-label="Introduction">
+    <!-- PHOTOGRAPHY SLOT (hero): replace .hero__bg contents with a
+         premium lifestyle photo (festival / road trip / travel themed,
+         warm-desaturated grade) once shot. Keep the gradient as a
+         fallback "poster" behind the <img> for fast first paint. -->
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__bg-gradient"></div>
+      <div class="hero__blob hero__blob--a anim-drift"></div>
+      <div class="hero__blob hero__blob--b anim-drift-slower"></div>
+      <svg class="hero__wave-bg" viewBox="0 0 1440 200" preserveAspectRatio="none">
+        <path d="M0,100 C 240,160 480,40 720,100 C 960,160 1200,40 1440,100" stroke="#1B3BFF" stroke-width="2" fill="none" class="anim-flow-dash"/>
+      </svg>
+    </div>
+
+    <div class="container hero__inner">
+      <p class="pill reveal">
+        <svg class="icon"><use href="#i-droplet"></use></svg>
+        Keep Life Flowing
+      </p>
+
+      <h1 class="hero__title reveal balance" style="transition-delay:.08s">
+        WHEN YOUR BOYFRIEND NEEDS YOU ASSAP.
+      </h1>
+
+      <p class="hero__punch reveal" style="transition-delay:.22s">And so do you.</p>
+
+      <p class="hero__sub reveal balance" style="transition-delay:.36s">
+        Turn almost any bottle into a portable solution for life's unexpected bottlenecks.
+      </p>
+
+      <div class="hero__ctas reveal" style="transition-delay:.48s">
+        <!-- SHOPIFY HOOK: point href to your product/checkout URL -->
+        <a href="#shop" class="btn btn--dark btn--block">
+          Shop Now <svg class="icon"><use href="#i-arrow"></use></svg>
+        </a>
+        <a href="#solution" class="btn btn--outline btn--block">Learn More</a>
+      </div>
+
+      <div class="hero__device reveal" style="transition-delay:.6s">
+        <!-- PHOTOGRAPHY SLOT (product hero shot): swap this device mock
+             for a real product-in-hand or product-on-bottle photo. -->
+        <div class="hero__device-card anim-bob">
+          <svg viewBox="0 0 120 160">
+            <path d="M45 6h30v22l16 20v94a8 8 0 0 1-8 8H37a8 8 0 0 1-8-8V48l16-20V6Z" fill="none" stroke="#FAFAF8" stroke-width="2.5"/>
+            <path d="M45 6h30" stroke="#FAFAF8" stroke-width="2.5"/>
+            <path d="M29 70h62" stroke="#1B3BFF" stroke-width="2" stroke-dasharray="3 5" class="anim-flow-dash"/>
+            <text x="60" y="120" text-anchor="middle" fill="#FAFAF8" font-family="Space Mono, monospace" font-size="11" letter-spacing="2">ASSAP</text>
+          </svg>
+        </div>
+        <span class="hero__device-badge">fits most bottles</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2 — THE PROBLEM
+  ============================================================= -->
+  <section class="problem" aria-label="The problem">
+    <div class="container problem__inner">
+      <h2 class="reveal balance">LIFE IS FULL OF BOTTLENECKS.</h2>
+
+      <ul class="problem__lines">
+        <li class="problem__line reveal" style="transition-delay:0s"><svg class="icon"><use href="#i-droplet"></use></svg><span>Some happen in business.</span></li>
+        <li class="problem__line reveal" style="transition-delay:.11s"><svg class="icon"><use href="#i-droplet"></use></svg><span>Some happen in traffic.</span></li>
+        <li class="problem__line reveal" style="transition-delay:.22s"><svg class="icon"><use href="#i-droplet"></use></svg><span>Some happen while travelling.</span></li>
+        <li class="problem__line reveal" style="transition-delay:.33s"><svg class="icon"><use href="#i-droplet"></use></svg><span>Some arrive at exactly the wrong moment.</span></li>
+      </ul>
+
+      <p class="problem__resolve reveal balance" style="transition-delay:.46s">
+        Whatever the bottleneck, <span>being prepared changes everything.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION — WHY ASSAP EXISTS (category vs. brand)
+  ============================================================= -->
+  <section class="why-exists" id="why" aria-label="Why ASSAP exists">
+    <div class="container why-exists__inner">
+      <p class="eyebrow reveal">Why ASSAP Exists</p>
+      <h2 class="reveal balance">THE PRODUCT ISN'T NEW.<br/>THE BRAND IS.</h2>
+
+      <div class="why-exists__copy reveal" style="transition-delay:.1s">
+        <p>Products like this have existed for years — travel nozzles, portable hygiene tools, camping attachments. The category isn't new.</p>
+        <p>But almost everything in it looked clinical, or like cheap camping gear. Designed to be tolerated, not chosen.</p>
+        <p class="why-exists__hero-line"><strong>So we asked a different question: what if the real problem was never the bottle — it was the bottleneck?</strong></p>
+      </div>
+
+      <div class="why-exists__panel reveal" style="transition-delay:.2s">
+        <h3 class="balance">LIFE CREATES BOTTLENECKS.<br/>ASSAP CREATES SOLUTIONS.</h3>
+        <p>Travel. Traffic. Festivals. The unexpected.</p>
+        <p class="closer">The attachment isn't the innovation. The brand is.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3 — THE SOLUTION
+  ============================================================= -->
+  <section class="solution" id="solution" aria-label="The solution">
+    <div class="container solution__grid">
+      <div>
+        <p class="eyebrow reveal">The Solution</p>
+        <h2 class="reveal balance" style="transition-delay:.06s">READY WHEN YOU NEED IT ASSAP.</h2>
+        <p class="solution__lede reveal balance" style="transition-delay:.12s">
+          One small, deliberate piece of kit — built to disappear into a pocket until the exact moment it matters.
+        </p>
+
+        <ul class="solution__features">
+          <li class="chip reveal" style="transition-delay:.16s"><svg class="icon"><use href="#i-check"></use></svg>Fits common bottles</li>
+          <li class="chip reveal" style="transition-delay:.22s"><svg class="icon"><use href="#i-check"></use></svg>Pocket-sized</li>
+          <li class="chip reveal" style="transition-delay:.28s"><svg class="icon"><use href="#i-check"></use></svg>Lightweight</li>
+          <li class="chip reveal" style="transition-delay:.34s"><svg class="icon"><use href="#i-check"></use></svg>Discreet</li>
+          <li class="chip reveal" style="transition-delay:.40s"><svg class="icon"><use href="#i-check"></use></svg>Reusable</li>
+          <li class="chip reveal" style="transition-delay:.46s"><svg class="icon"><use href="#i-check"></use></svg>Travel friendly</li>
+          <li class="chip reveal" style="transition-delay:.52s"><svg class="icon"><use href="#i-check"></use></svg>No batteries</li>
+          <li class="chip reveal" style="transition-delay:.58s"><svg class="icon"><use href="#i-check"></use></svg>No charging</li>
+          <li class="chip reveal" style="transition-delay:.64s"><svg class="icon"><use href="#i-check"></use></svg>No fuss</li>
+        </ul>
+      </div>
+
+      <!-- PHOTOGRAPHY SLOT (solution / product detail): replace this
+           placeholder panel with a clean product-on-white detail shot
+           or in-hand demonstration photo. -->
+      <div class="solution__art reveal" style="transition-delay:.2s">
+        <div class="solution__art-panel grain">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="92" fill="none" stroke="#E4E2DC" stroke-width="1.5"/>
+            <path d="M82 50h36v20l18 22v74a10 10 0 0 1-10 10H74a10 10 0 0 1-10-10V92l18-22V50Z" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M82 50h36" stroke="#0A0A0A" stroke-width="2.5"/>
+            <path d="M60 110c20 14 60 14 80 0" stroke="#1B3BFF" stroke-width="2" fill="none" class="anim-flow-dash"/>
+          </svg>
+        </div>
+        <div class="solution__badge">ZERO<br/>BATTERIES</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 4 — WHY PEOPLE LOVE ASSAP
+  ============================================================= -->
+  <section class="why-love" aria-label="Why people love ASSAP">
+    <div class="container">
+      <h2 class="reveal">WHY PEOPLE LOVE ASSAP</h2>
+      <div class="card-grid">
+        <div class="card reveal" style="transition-delay:0s">
+          <div class="card__icon"><svg class="icon"><use href="#i-droplet"></use></svg></div>
+          <h3>Keep Life Flowing</h3>
+          <p>Don't let one unplanned moment hold up the whole day.</p>
+        </div>
+        <div class="card reveal" style="transition-delay:.11s">
+          <div class="card__icon"><svg class="icon"><use href="#i-bolt"></use></svg></div>
+          <h3>Stay Ready</h3>
+          <p>Packed in seconds. Forgotten about until it matters.</p>
+        </div>
+        <div class="card reveal" style="transition-delay:.22s">
+          <div class="card__icon"><svg class="icon"><use href="#i-plane"></use></svg></div>
+          <h3>Travel Smarter</h3>
+          <p>Built for flights, festivals, road trips and everything between.</p>
+        </div>
+        <div class="card reveal" style="transition-delay:.33s">
+          <div class="card__icon"><svg class="icon"><use href="#i-bottleneck"></use></svg></div>
+          <h3>Handle Bottlenecks</h3>
+          <p>Whatever life backs up, you've already planned ahead.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5 — BRAND MANIFESTO (the one deliberate black section)
+  ============================================================= -->
+  <section class="manifesto" aria-label="Brand manifesto">
+    <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C 180,80 360,0 540,32 C 720,64 900,8 1080,32 C 1260,56 1340,40 1440,24 L1440,80 L0,80 Z" fill="#0A0A0A"/></svg></div>
+
+    <div class="manifesto__body grain">
+      <div class="container manifesto__inner">
+        <p class="eyebrow reveal">Manifesto</p>
+        <h2 class="reveal balance" style="transition-delay:.05s">FLOW FORWARD.</h2>
+
+        <p class="manifesto__lede reveal" style="transition-delay:.14s">Life has a way of creating bottlenecks.</p>
+
+        <div class="manifesto__lines">
+          <p class="reveal" style="transition-delay:.22s">Some slow your progress.</p>
+          <p class="reveal" style="transition-delay:.32s">Some test your patience.</p>
+          <p class="reveal" style="transition-delay:.42s">Some appear without warning.</p>
+        </div>
+
+        <p class="manifesto__claim reveal balance" style="transition-delay:.56s">ASSAP was built for those moments.</p>
+
+        <p class="manifesto__detail reveal balance" style="transition-delay:.68s">
+          Small enough to disappear into your pocket.<br/>
+          Smart enough to help when plans don't go as expected.
+        </p>
+
+        <p class="manifesto__final reveal" style="transition-delay:.8s">Because life is easier when you're prepared.</p>
+      </div>
+    </div>
+
+    <div class="wave wave--flip" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C 180,80 360,0 540,32 C 720,64 900,8 1080,32 C 1260,56 1340,40 1440,24 L1440,80 L0,80 Z" fill="#0A0A0A"/></svg></div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 6 — SOCIAL PROOF
+  ============================================================= -->
+  <section class="testimonials" id="reviews" aria-label="Customer reviews">
+    <div class="container">
+      <div class="testimonials__head reveal">
+        <p class="eyebrow" style="margin-left:auto;margin-right:auto;">Social Proof</p>
+        <h2 class="balance">DON'T JUST TAKE OUR WORD FOR IT.</h2>
+      </div>
+
+      <div class="card-grid">
+        <div class="t-card reveal" style="transition-delay:0s">
+          <div class="t-card__stars" aria-label="5 out of 5 stars">
+            <svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg>
+          </div>
+          <p>&ldquo;Saved a fourteen-hour road trip more times than I'd like to admit. Lives in the glovebox now, permanently.&rdquo;</p>
+          <p class="t-card__who">Jamie T. — Road Tripper</p>
+        </div>
+        <div class="t-card reveal" style="transition-delay:.1s">
+          <div class="t-card__stars" aria-label="5 out of 5 stars">
+            <svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg>
+          </div>
+          <p>&ldquo;Festival weekend, zero bottlenecks. My friends all wanted to know what was in my bag.&rdquo;</p>
+          <p class="t-card__who">Alex R. — Festival Regular</p>
+        </div>
+        <div class="t-card reveal" style="transition-delay:.2s">
+          <div class="t-card__stars" aria-label="5 out of 5 stars">
+            <svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg>
+          </div>
+          <p>&ldquo;Finally, a travel essential that doesn't take itself too seriously — and actually works.&rdquo;</p>
+          <p class="t-card__who">Sam K. — Frequent Flyer</p>
+        </div>
+        <div class="t-card reveal" style="transition-delay:.3s">
+          <div class="t-card__stars" aria-label="5 out of 5 stars">
+            <svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg><svg class="icon"><use href="#i-star"></use></svg>
+          </div>
+          <p>&ldquo;Discreet, tiny, and genuinely clever. Wish I'd known about this for every camping trip before now.&rdquo;</p>
+          <p class="t-card__who">Priya N. — Camper</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 7 — FINAL CTA
+  ============================================================= -->
+  <section class="final-cta" id="shop" aria-label="Shop ASSAP">
+    <div class="final-cta__bg" aria-hidden="true"><div class="final-cta__glow anim-drift"></div></div>
+    <div class="container final-cta__inner">
+      <h2 class="reveal balance">DON'T LET LIFE<br/>BACK UP.</h2>
+      <p class="final-cta__sub reveal" style="transition-delay:.14s">Ready when you need it ASAP.</p>
+      <!-- SHOPIFY HOOK: point href to your product/checkout URL -->
+      <a href="/shop" class="btn btn--accent reveal" style="transition-delay:.28s">
+        Get ASSAP <svg class="icon"><use href="#i-arrow"></use></svg>
+      </a>
+      <p class="final-cta__fine reveal" style="transition-delay:.38s">Free shipping over $40 · 30-day returns</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+============================================================= -->
+<footer class="footer" aria-label="Footer">
+  <div class="container footer__top">
+    <div class="footer__grid">
+      <div>
+        <span class="logo logo--inverted" style="font-size:1.75rem;">ASSAP<sup>&trade;</sup></span>
+        <p class="footer__tag">Keep Life Flowing.</p>
+        <div class="footer__social">
+          <a href="https://instagram.com/assap" aria-label="ASSAP on Instagram"><svg class="icon"><use href="#i-instagram"></use></svg></a>
+          <a href="https://tiktok.com/@assap" aria-label="ASSAP on TikTok"><svg class="icon"><use href="#i-tiktok"></use></svg></a>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer__heading">Company</p>
+        <ul class="footer__links">
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__heading">Support</p>
+        <ul class="footer__links">
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <label class="footer__form-label" for="email">Get 10% off your first order</label>
+        <form id="emailForm" novalidate>
+          <div class="footer__form-row">
+            <svg class="icon"><use href="#i-mail"></use></svg>
+            <input id="email" name="email" type="email" placeholder="you@email.com" required />
+            <button type="submit">Join</button>
+          </div>
+          <p class="footer__form-status" id="emailStatus" role="status"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; <span id="year"></span> ASSAP&trade;. All rights reserved.</p>
+      <p>Made for travellers, festival-goers &amp; the gloriously over-prepared.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE BUY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-bar__row">
+    <div class="sticky-bar__info">
+      <p>ASSAP — Keep Life Flowing</p>
+      <p>$24.99</p>
+    </div>
+    <!-- SHOPIFY HOOK: point href to your product/checkout URL -->
+    <a href="/shop" class="btn btn--accent">Get ASSAP</a>
+  </div>
+</div>
+
+<noscript>
+  <style>.reveal{opacity:1!important;transform:none!important;}</style>
+</noscript>
+
+<script>
+  // ============================================================
+  // Vanilla JS only. No build step, no external runtime dependency.
+  // ============================================================
+  (function () {
+    "use strict";
+
+    // ---- Footer year ----
+    var yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // ---- Scroll reveal ----
+    var revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      // No IntersectionObserver support: just show everything.
+      revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+    }
+
+    // ---- Flow-line scroll progress ----
+    var flowFill = document.getElementById("flowFill");
+    function onScrollFlow() {
+      if (!flowFill) return;
+      var h = document.documentElement;
+      var scrollable = h.scrollHeight - h.clientHeight;
+      var pct = scrollable > 0 ? (h.scrollTop / scrollable) * 100 : 0;
+      pct = Math.min(100, Math.max(0, pct));
+      flowFill.style.height = pct + "%";
+    }
+
+    // ---- Sticky mobile buy bar ----
+    var stickyBar = document.getElementById("stickyBar");
+    function onScrollSticky() {
+      if (!stickyBar) return;
+      if (window.scrollY > window.innerHeight * 0.8) {
+        stickyBar.classList.add("is-visible");
+      } else {
+        stickyBar.classList.remove("is-visible");
+      }
+    }
+
+    function onScroll() { onScrollFlow(); onScrollSticky(); }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // ---- Mobile nav toggle ----
+    var nav = document.getElementById("nav");
+    var navToggle = document.getElementById("navToggle");
+    if (navToggle && nav) {
+      navToggle.addEventListener("click", function () {
+        var isOpen = nav.classList.toggle("is-open");
+        navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        navToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      });
+      document.querySelectorAll("[data-close-nav]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          nav.classList.remove("is-open");
+          navToggle.setAttribute("aria-expanded", "false");
+          navToggle.setAttribute("aria-label", "Open menu");
+        });
+      });
+    }
+
+    // ---- Email capture form ----
+    // Wired to a live Supabase table (public.assap_signups). The publishable
+    // key below is safe to expose client-side — Row Level Security only
+    // allows anonymous INSERT, never SELECT/UPDATE/DELETE, so visitors can
+    // join the list but can never read, edit, or scrape other emails.
+    var SUPABASE_URL = "https://pybpvzkvzplwzdworfuw.supabase.co";
+    var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_SpS5P4b6-2EUN8zQtoCoig_HZsHHFlL";
+
+    var emailForm = document.getElementById("emailForm");
+    var emailInput = document.getElementById("email");
+    var emailStatus = document.getElementById("emailStatus");
+    if (emailForm) {
+      emailForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var value = (emailInput.value || "").trim();
+        var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        if (!valid) {
+          emailStatus.textContent = "Enter a valid email to continue.";
+          emailStatus.className = "footer__form-status err";
+          return;
+        }
+
+        var submitBtn = emailForm.querySelector("button[type=submit]");
+        if (submitBtn) submitBtn.disabled = true;
+        emailStatus.textContent = "Joining\u2026";
+        emailStatus.className = "footer__form-status";
+
+        fetch(SUPABASE_URL + "/rest/v1/assap_signups", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY,
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify({ email: value, source: "landing_page" })
+        })
+          .then(function (res) {
+            if (res.ok) {
+              emailStatus.textContent = "You're in \u2014 check your inbox.";
+              emailStatus.className = "footer__form-status ok";
+              emailForm.reset();
+            } else if (res.status === 409) {
+              // Unique constraint on email — already signed up.
+              emailStatus.textContent = "You're already on the list.";
+              emailStatus.className = "footer__form-status ok";
+              emailForm.reset();
+            } else {
+              emailStatus.textContent = "Something went wrong \u2014 try again in a moment.";
+              emailStatus.className = "footer__form-status err";
+            }
+          })
+          .catch(function () {
+            emailStatus.textContent = "No connection \u2014 check your internet and try again.";
+            emailStatus.className = "footer__form-status err";
+          })
+          .finally(function () {
+            if (submitBtn) submitBtn.disabled = false;
+          });
+      });
+    }
+  })();
+</script>
+</body>
+</html>
